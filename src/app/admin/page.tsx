@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {isAdmin} from "@/lib/auth";import AdminForm from "./ui";
+export default async function Admin(){if(!await isAdmin())redirect("/login");return <main className="shell"><a href="/">← 캘린더</a><h1>관리자 일정 관리</h1><p className="small">관리자만 일정 추가 및 학교 일정 수집을 실행할 수 있습니다.</p><AdminForm/></main>}
