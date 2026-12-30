@@ -5,7 +5,7 @@ export default async function Calendar(){
  const user=await currentUser(); if(!user) redirect("/login");
  const supabase=await createClient();
  const {data:profile}=await supabase.from("profiles").select("feed_token").eq("id",user.id).maybeSingle();
- const base=(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000").replace(/\\/$/,"");
+ const base = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
  const feed=profile?.feed_token?`${base}/api/calendar?token=${profile.feed_token}`:null;
  return <main className="shell"><a href="/">← 캘린더</a><section className="panel" style={{marginTop:20}}>
  <h1>휴대폰 캘린더 연동</h1><p>아래 구독 주소를 아이폰 또는 구글 캘린더에 추가하면 동아캘린더의 공개 일정이 표시됩니다.</p>
