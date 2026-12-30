@@ -1,0 +1,5 @@
+ "use client";
+import {useState} from "react";import Link from "next/link";import {createClient} from "@/lib/supabase/client";
+export default function Login(){const [email,E]=useState("");const [password,P]=useState("");const [msg,M]=useState("");
+async function submit(e:React.FormEvent){e.preventDefault();const {error}=await createClient().auth.signInWithPassword({email,password});if(error)M(error.message);else location.href="/";}
+return <main className="shell"><div className="panel" style={{maxWidth:440,margin:"8vh auto"}}><Link href="/">← 동아캘린더</Link><h1>로그인</h1><form onSubmit={submit}><label>이메일</label><input className="field" type="email" required value={email} onChange={e=>E(e.target.value)}/><label>비밀번호</label><input className="field" type="password" required value={password} onChange={e=>P(e.target.value)}/><button className="btn" style={{width:"100%"}}>로그인</button></form><p className="small">{msg}</p><Link href="/signup">아직 계정이 없나요? 회원가입</Link></div></main>}
